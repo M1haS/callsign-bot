@@ -1,0 +1,52 @@
+services:
+
+  codename-api:
+    build:
+      context: ../codename-generator
+    ports:
+      - "8000:8000"
+    volumes:
+      - codename-db:/app/data
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/data/codenames.db
+      DEBUG: "false"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  haunted-api:
+    build:
+      context: ../haunted-api
+    ports:
+      - "8001:8000"
+    volumes:
+      - haunted-db:/app/data
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/data/haunted.db
+      DEBUG: "false"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      CODENAME_API_URL: http://codename-api:8000
+      HAUNTED_API_URL: http://haunted-api:8000
+    depends_on:
+      codename-api:
+        condition: service_healthy
+      haunted-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  codename-db:
+  haunted-db:
