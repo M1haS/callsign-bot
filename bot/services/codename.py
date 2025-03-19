@@ -4,9 +4,12 @@ Generates unique callsigns within the telegram namespace.
 """
 
 from __future__ import annotations
-import aiohttp
+
 from dataclasses import dataclass
 from typing import Optional
+
+import aiohttp
+
 from bot.config import settings
 
 STYLES = ["military", "nature", "abstract", "cosmic"]

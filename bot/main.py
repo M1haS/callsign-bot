@@ -1,10 +1,12 @@
 import asyncio
 import logging
+
 from aiogram import Bot, Dispatcher
-from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+
 from bot.config import settings
-from bot.handlers import start, callsign, status
+from bot.handlers import callsign, start, status
 from bot.middlewares.throttle import ThrottleMiddleware
 
 logging.basicConfig(

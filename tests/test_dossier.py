@@ -3,10 +3,9 @@ Unit tests for dossier assembly and FBI check logic.
 No network calls — everything mocked with dataclasses.
 """
 
-import pytest
 from bot.services.codename import GeneratedCallsign
+from bot.services.dossier import _score_bar, _threat_to_skulls, build_check_only, build_dossier
 from bot.services.haunted import FBICheckResult, FBIRecord
-from bot.services.dossier import build_dossier, build_check_only, _score_bar, _threat_to_skulls
 
 
 def make_callsign(style="military", value="IRON FALCON"):

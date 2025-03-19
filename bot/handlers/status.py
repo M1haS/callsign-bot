@@ -1,11 +1,13 @@
-import aiohttp
 import asyncio
+
+import aiohttp
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
+
 from bot.config import settings
-from bot.services.codename import STYLE_LABELS
 from bot.keyboards.inline import styles_kb
+from bot.services.codename import STYLE_LABELS
 
 router = Router()
 

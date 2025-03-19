@@ -5,9 +5,12 @@ The "FBI check" — if your codename shows up here, you're already on their rada
 """
 
 from __future__ import annotations
-import aiohttp
+
 from dataclasses import dataclass, field
 from typing import Optional
+
+import aiohttp
+
 from bot.config import settings
 
 

@@ -46,13 +46,10 @@ callsign-bot/
 ## Setup
 
 ```bash
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-cp .env.example .env
-# fill in BOT_TOKEN, CODENAME_API_URL, HAUNTED_API_URL
-
-python -m bot.main
+uv sync
+uv run python -m bot.main
 ```
 
 ## Environment variables

@@ -1,6 +1,7 @@
 from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
+
 from bot.keyboards.inline import style_picker_kb
 
 router = Router()

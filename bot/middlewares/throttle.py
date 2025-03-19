@@ -3,11 +3,12 @@ Simple per-user throttle middleware.
 Drops messages if a user sends too fast.
 """
 
-import time
 from typing import Any, Awaitable, Callable
+
 from aiogram import BaseMiddleware
 from aiogram.types import Message, TelegramObject
 from cachetools import TTLCache
+
 from bot.config import settings
 
 

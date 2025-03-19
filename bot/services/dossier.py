@@ -5,6 +5,7 @@ a formatted Telegram message with the full briefing.
 """
 
 from __future__ import annotations
+
 from bot.services.codename import GeneratedCallsign
 from bot.services.haunted import FBICheckResult
 
@@ -57,31 +58,31 @@ def build_dossier(callsign: GeneratedCallsign, fbi: FBICheckResult) -> str:
     clearance, clr_dot = CLEARANCE_LEVELS.get(clearance_key, ("ALPHA-1", "🟩"))
 
     lines = [
-        f"<b>╔══ OPERATION DOSSIER ══╗</b>",
-        f"",
-        f"<b>CALLSIGN</b>",
+        "<b>╔══ OPERATION DOSSIER ══╗</b>",
+        "",
+        "<b>CALLSIGN</b>",
         f"<code>  {callsign.value}</code>",
-        f"",
-        f"<b>CLEARANCE LEVEL</b>",
+        "",
+        "<b>CLEARANCE LEVEL</b>",
         f"  {clr_dot} <code>{clearance}</code>",
-        f"",
-        f"<b>GENERATION PARAMS</b>",
+        "",
+        "<b>GENERATION PARAMS</b>",
         f"  Style: <code>{callsign.style.upper()}</code>  ·  Lang: <code>{callsign.language.upper()}</code>",
         f"  Namespace: <code>{callsign.namespace}</code>  ·  ID: <code>#{callsign.codename_id}</code>",
-        f"",
+        "",
     ]
 
     # ── FBI Check ──
     if fbi.found:
         top = fbi.highest_threat
-        clf_emoji = THREAT_EMOJIS.get(top.classification, "❓") if top else "❓"
-        moon_emoji = MOON_EMOJIS.get(top.moon_phase, "🌙") if top else "🌙"
+        THREAT_EMOJIS.get(top.classification, "❓") if top else "❓"
+        MOON_EMOJIS.get(top.moon_phase, "🌙") if top else "🌙"
 
         lines += [
-            f"<b>🔴 FBI CROSS-REFERENCE — MATCH FOUND</b>",
-            f"",
+            "<b>🔴 FBI CROSS-REFERENCE — MATCH FOUND</b>",
+            "",
             f"  This callsign appears in <b>{len(fbi.records)}</b> incident record(s).",
-            f"",
+            "",
         ]
 
         for rec in fbi.records[:3]:  # show up to 3
@@ -93,31 +94,31 @@ def build_dossier(callsign: GeneratedCallsign, fbi: FBICheckResult) -> str:
                 f"  Class: <code>{rec.classification.upper()}</code>  ·  {moon_e} {rec.moon_phase or '—'}",
                 f"  Witnesses: {rec.witness_count}  ·  {'✅ Verified' if rec.verified else '⏳ Pending'}",
                 f"  Threat: {_threat_to_skulls(rec.threat_score)}",
-                f"",
+                "",
             ]
 
         if len(fbi.records) > 3:
             lines.append(f"  <i>… and {len(fbi.records) - 3} more records.</i>\n")
 
         lines += [
-            f"  <b>⚠️  Proceed with extreme caution.</b>",
-            f"  Bureau awareness confirmed for this designation.",
-            f"",
+            "  <b>⚠️  Proceed with extreme caution.</b>",
+            "  Bureau awareness confirmed for this designation.",
+            "",
         ]
     else:
         lines += [
-            f"<b>🟢 FBI CROSS-REFERENCE — CLEAN</b>",
-            f"",
-            f"  No paranormal incidents on record for this callsign.",
-            f"  You're off the radar. <i>For now.</i>",
-            f"",
+            "<b>🟢 FBI CROSS-REFERENCE — CLEAN</b>",
+            "",
+            "  No paranormal incidents on record for this callsign.",
+            "  You're off the radar. <i>For now.</i>",
+            "",
             f"  Registry scanned: <b>{fbi.total_events}</b> events across",
             f"  <b>{fbi.total_locations}</b> registered locations.",
-            f"",
+            "",
         ]
 
     lines += [
-        f"<b>╚══════════════════════╝</b>",
+        "<b>╚══════════════════════╝</b>",
     ]
 
     return "\n".join(lines)
@@ -127,27 +128,27 @@ def build_check_only(name: str, fbi: FBICheckResult) -> str:
     """Shorter version for /check command — no callsign generation context."""
     if fbi.found:
         top = fbi.highest_threat
-        clf_emoji = THREAT_EMOJIS.get(top.classification, "❓") if top else "❓"
+        THREAT_EMOJIS.get(top.classification, "❓") if top else "❓"
         lines = [
-            f"<b>🔴 BUREAU RECORD FOUND</b>",
-            f"",
+            "<b>🔴 BUREAU RECORD FOUND</b>",
+            "",
             f"<code>{name.upper()}</code> — <b>{len(fbi.records)}</b> incident(s)",
-            f"",
+            "",
         ]
         for rec in fbi.records[:5]:
             clf_e = THREAT_EMOJIS.get(rec.classification, "❓")
             lines += [
                 f"  {clf_e} #{rec.event_id} · <i>{rec.title}</i>",
                 f"  <code>{rec.classification.upper()}</code>  ·  {_threat_to_skulls(rec.threat_score)}",
-                f"",
+                "",
             ]
     else:
         lines = [
-            f"<b>🟢 NOT ON FILE</b>",
-            f"",
+            "<b>🟢 NOT ON FILE</b>",
+            "",
             f"<code>{name.upper()}</code>",
-            f"",
-            f"No paranormal records found. Clean designation.",
+            "",
+            "No paranormal records found. Clean designation.",
             f"Scanned {fbi.total_events} events in registry.",
         ]
 

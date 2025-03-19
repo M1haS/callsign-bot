@@ -1,12 +1,13 @@
-import asyncio
 import logging
-from aiogram import Router, F
+
+from aiogram import F, Router
 from aiogram.filters import Command
-from aiogram.types import Message, CallbackQuery
-from bot.services.codename import generate_callsign, CodenameAPIError, STYLE_LABELS
-from bot.services.haunted import fbi_check, HauntedAPIError
-from bot.services.dossier import build_dossier, build_check_only
-from bot.keyboards.inline import style_picker_kb, after_generate_kb
+from aiogram.types import CallbackQuery, Message
+
+from bot.keyboards.inline import after_generate_kb, style_picker_kb
+from bot.services.codename import STYLE_LABELS, CodenameAPIError, generate_callsign
+from bot.services.dossier import build_check_only, build_dossier
+from bot.services.haunted import HauntedAPIError, fbi_check
 
 router = Router()
 log = logging.getLogger(__name__)
